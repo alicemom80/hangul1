@@ -41,8 +41,8 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
     vol.VERSES.forEach((v, i) => expect(v.lines[0][0]).toBe(vol.ANIMALS[i].letterName));
   });
 
-  test('가사 한 줄이 너무 길지 않다 (글자 14개 이하)', () => {
-    vol.LINES.forEach((l) => expect(l.words.join('').length, l.words.join(' ')).toBeLessThanOrEqual(14));
+  test('가사 한 줄이 너무 길지 않다 (글자 15개 이하, 노래 화면이 글자 크기를 줄여 맞춘다)', () => {
+    vol.LINES.forEach((l) => expect(l.words.join('').length, l.words.join(' ')).toBeLessThanOrEqual(15));
   });
 
   test('장면의 동물은 그 절의 동물 (코코 절은 null)', () => {

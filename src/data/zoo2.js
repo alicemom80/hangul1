@@ -58,7 +58,7 @@ export const SCENES = Object.freeze([
   { animal: 'ostrich', props: [['nt n1', 'note1'], ['nt n4', 'note2']] },
   { animal: 'penguin', props: [['pr ib1', 'iceberg'], ['nt n2', 'note2'], ['nt n3', 'note1']] },
 ]);
-/** 코코가 가운데 크게 나오는 절 번호 (2권에는 코끼리 절이 없어서 -1) */
+/** 코끼리가 가운데 크게 나오는 절 번호 (2권에는 코끼리 절이 없어서 -1) */
 export const KOKO_VERSE = -1;
 
 export const LINES = makeLines(VERSES);

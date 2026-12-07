@@ -1,4 +1,4 @@
-// 박수 놀이: 동물 이름을 글자(박)마다 한 번씩 박수. 코코를 톡 누르면 짝! 하고 글자가 켜진다.
+// 박수 놀이: 동물 이름을 글자(박)마다 한 번씩 박수. 코끼리를 톡 누르면 짝! 하고 글자가 켜진다.
 import { h, art } from '@공통/widgets/dom.js';
 import { ANIMALS } from '@권자료';
 import * as S from '../audio/script.js';
@@ -29,7 +29,7 @@ export const clapScreen = defineGame({
       animalBox.replaceChildren(art('character', current.key));
       syllables.replaceChildren(...current.syllables.map((s) => el('span', 'cl-syl', s)));
       bubble.replaceChildren(
-        h('b', {}, current.name), '! 코코를 톡톡 눌러서', h('br'), `글자마다 한 번씩 박수를 쳐 봐! (${current.syllables.length}번)`);
+        h('b', {}, current.name), '! 코끼리를 톡톡 눌러서', h('br'), `글자마다 한 번씩 박수를 쳐 봐! (${current.syllables.length}번)`);
       busy = true;
       if (!(await ctx.say(S.clapAsk(current.name)))) return;
       busy = false;

@@ -21,7 +21,7 @@ const notes = [];
 ANIMALS.forEach((a) => {
   required.push([`동물 그림 ${a.name}`, existsSync(publicPath('images/characters', `${a.key}.webp`)), `public/images/characters/${a.key}.webp`]);
 });
-KOKO.forEach((k) => required.push([`코코 그림 ${k}`, existsSync(publicPath('images/characters', `${k}.webp`)), `public/images/characters/${k}.webp`]));
+KOKO.forEach((k) => required.push([`코끼리 그림 ${k}`, existsSync(publicPath('images/characters', `${k}.webp`)), `public/images/characters/${k}.webp`]));
 required.push([`노래 파일`, existsSync(publicPath('audio', VOLUME.songFile)), `public/audio/${VOLUME.songFile}`]);
 required.push([`노래 배경 그림`, existsSync(publicPath('images/backgrounds', `${VOLUME.songBg}.webp`)), `public/images/backgrounds/${VOLUME.songBg}.webp`]);
 

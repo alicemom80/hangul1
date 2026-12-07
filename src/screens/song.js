@@ -108,7 +108,7 @@ export const songScreen = {
       [...vb.children].forEach((b, k) => b.classList.toggle('on', k === v));
       scenes.forEach((sc, k) => sc.classList.toggle('on', k === v));
       big.textContent = VERSES[v].L;
-      koko.classList.toggle('hero', v === KOKO_VERSE); // 코코가 주인공인 절(1권 마지막)은 가운데 크게
+      koko.classList.toggle('hero', v === KOKO_VERSE); // 코끼리가 주인공인 절(1권 마지막)은 가운데 크게
       koko.src = artUrl('character', v === LAST_VERSE ? 'koko-cheer' : 'koko-idle');
     }
 

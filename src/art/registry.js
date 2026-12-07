@@ -4,7 +4,7 @@ import { STICKERS, VOLUME } from '@권자료';
 
 const BASE = `${import.meta.env.BASE_URL}images/`;
 
-// 그려 둔 캐릭터 (webp): 이 권의 동물 친구들과 스티커 동물(권 자료의 STICKERS, 파일 이름 = 동물 key) + 코코 자세 8개
+// 그려 둔 캐릭터 (webp): 이 권의 동물 친구들과 스티커 동물(권 자료의 STICKERS, 파일 이름 = 동물 key) + 코끼리 자세 8개
 const CHARACTERS = [
   ...STICKERS.map((a) => a.key),
   'koko-idle', 'koko-hands', 'koko-ask', 'koko-cheer', 'koko-wave', 'koko-sleepy', 'koko-clap', 'koko-listen',

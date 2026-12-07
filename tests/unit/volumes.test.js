@@ -45,7 +45,7 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
     vol.LINES.forEach((l) => expect(l.words.join('').length, l.words.join(' ')).toBeLessThanOrEqual(14));
   });
 
-  test('장면의 동물은 그 절의 동물 (코코 절은 null)', () => {
+  test('장면의 동물은 그 절의 동물 (코끼리 절은 null)', () => {
     vol.SCENES.forEach((s, i) => {
       if (s.animal !== null) expect(s.animal).toBe(vol.ANIMALS[i].key);
     });

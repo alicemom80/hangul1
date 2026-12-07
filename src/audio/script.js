@@ -2,7 +2,7 @@
 // 문장을 바꾸면 음성 목록과 녹음 파일도 같이 바꿔야 한다 (npm run voice:list 로 목록 다시 만들기).
 
 // 시작·메뉴
-export const GREETING = '안녕! 나는 코코야. 같이 한글 놀이하자!';
+export const GREETING = '안녕! 나는 코끼리야. 같이 한글 놀이하자!';
 export const MENU_ASK = '어떤 놀이를 할까?';
 
 // 노래방
@@ -20,8 +20,8 @@ export const SOUND_RETRY = '다시 한번 들어 보자!';
 export const soundRight = (name) => `${name}! 맞아!`;
 
 // 박수 놀이
-export const clapAsk = (name) => `${name}! 코코를 톡톡 눌러서 박수를 쳐 봐!`;
-export const CLAP_HINT = '코코를 톡톡 눌러서 박수를 쳐 봐!';
+export const clapAsk = (name) => `${name}! 코끼리를 톡톡 눌러서 박수를 쳐 봐!`;
+export const CLAP_HINT = '코끼리를 톡톡 눌러서 박수를 쳐 봐!';
 export const clapDone = (name) => `${name}! 박수 짝짝짝! 잘했어!`;
 
 // 짝 맞추기
@@ -55,6 +55,6 @@ export const NOT_MET = '아직 못 만난 친구야!';
 
 // 놀이 시간·잠금
 export const WARN_TEXT = '1분 남았어! 이번 놀이까지만 하자.';
-export const LOCK_TEXT = '코코가 졸려요. 내일 또 놀자!';
+export const LOCK_TEXT = '코끼리가 졸려요. 내일 또 놀자!';
 export const lockLine = (mission) => `${LOCK_TEXT} ${mission}`;
 export const UNLOCK_TEXT = '다시 놀자!';

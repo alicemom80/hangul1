@@ -9,8 +9,8 @@ const CHARACTERS = [
   ...STICKERS.map((a) => a.key),
   'koko-idle', 'koko-hands', 'koko-ask', 'koko-cheer', 'koko-wave', 'koko-sleepy', 'koko-clap', 'koko-listen',
 ];
-const ICONS_SVG = ['play', 'check', 'home', 'close', 'lock', 'back'];
-const ICONS_WEBP = ['settings', 'speaker', 'star'];
+const ICONS_SVG = ['lock'];
+const ICONS_WEBP = ['back', 'check', 'close', 'home', 'play', 'settings', 'speaker', 'star']; // 쿠니네 앱과 같은 동그란 버튼 그림
 const BACKGROUNDS = [
   'savanna-base', 'night-base', // 시작·보상·스티커북 / 잠금 화면
   VOLUME.songBg, // 노래 배경은 권마다 다르다 (song-bg, song-bg-2, song-bg-3)

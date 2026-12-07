@@ -28,8 +28,6 @@ const EXTRA_ART = {
     return wrap;
   },
   blank: () => h('div', { class: 'card-art' }, h('span', { class: 'card-blank' }), h('span', { class: 'card-vowel' }, 'ㅏ')),
-  // 모음편 전용: 세로 막대 양옆에 짧은 막대를 붙인 모양
-  path: () => h('div', { class: 'card-art card-path' }, h('span', { class: 'card-path-a' }, 'ㅏ'), h('span', { class: 'card-path-b' }, 'ㅓ')),
 };
 
 export const menuScreen = {

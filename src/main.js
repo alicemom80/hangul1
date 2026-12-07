@@ -3,7 +3,6 @@ import '@fontsource/jua';
 import './styles/base.css';
 import './styles/screens.css';
 import './styles/play.css';
-import './styles/vowel.css';
 import './styles/song.css';
 import './styles/rewards.css';
 import './styles/lock.css';
@@ -33,7 +32,6 @@ import { matchScreen } from './games/match.js';
 import { tagScreen } from './games/tag.js';
 import { writeScreen } from './games/write.js';
 import { blankScreen } from './games/blank.js';
-import { pathScreen } from './games/path.js';
 import { rewardScreen } from './screens/reward.js';
 import { bookScreen } from './screens/book.js';
 import { lockScreen } from './screens/lock.js';
@@ -49,7 +47,7 @@ let progress = freezeProgress(store.load(localDay()));
 
 const SCREENS = {
   start: startScreen, menu: menuScreen, song: songScreen, puzzle: puzzleScreen, sound: soundScreen,
-  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen, path: pathScreen, reward: rewardScreen, book: bookScreen, lock: lockScreen,
+  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen, reward: rewardScreen, book: bookScreen, lock: lockScreen,
 };
 const DEFAULT_BACKGROUND = 'savanna-base';
 // 시간이 다 됐을 때 바로 잠그는 화면 (놀이는 끝날 때까지, 보상 화면은 ▶ 뒤에)

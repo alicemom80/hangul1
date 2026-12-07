@@ -31,13 +31,6 @@ export function initialOf(ch) {
   return c >= 0 && c < 11172 ? Math.floor(c / 588) : -1;
 }
 
-/** 한글 글자의 모음(중성) 호환 자모 (한글이 아니면 빈 글자). 예: 악→ㅏ, 우→ㅜ */
-const JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
-export function vowelOf(ch) {
-  const c = ch.charCodeAt(0) - 0xac00;
-  return c >= 0 && c < 11172 ? JUNG[Math.floor((c % 588) / 28)] : '';
-}
-
 /** 가사 전체를 줄 단위로 펼친다: [{ words, verse }] */
 export const makeLines = (verses) =>
   Object.freeze(verses.flatMap((v, vi) => v.lines.map((words) => Object.freeze({ words, verse: vi }))));

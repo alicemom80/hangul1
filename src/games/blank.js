@@ -1,6 +1,6 @@
-// 빈칸 채우기: 동물 이름의 첫 자음이 빈칸(모음편은 첫 글자의 모음이 빈칸). 알맞은 글자를 빈칸에 끌어다 놓거나 톡 눌러서 채운다.
+// 빈칸 채우기: 동물 이름의 첫 자음이 빈칸. 알맞은 자음을 빈칸에 끌어다 놓거나 톡 눌러서 채운다.
 import { h, art } from '@공통/widgets/dom.js';
-import { ANIMALS, VOLUME } from '@권자료';
+import { ANIMALS } from '@권자료';
 import * as S from '../audio/script.js';
 import { defineGame, enableDrag, elementAt, shuffle, el } from './kit.js';
 
@@ -14,32 +14,20 @@ const JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ',
 
 const HORIZONTAL = 'ㅗㅛㅜㅠㅡ'; // 자음이 모음 위에 오는 모음
 
-const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
-
-/** 글자를 (첫 자음, 모음, 받침)으로 나눈다. 예: 기→{initial:'ㄱ', vowel:'ㅣ', fin:''}, 낙→{initial:'ㄴ', vowel:'ㅏ', fin:'ㄱ'} */
+/** 글자를 (모음, 받침)으로 나눈다. 예: 기→{vowel:'ㅣ', fin:''}, 낙→{vowel:'ㅏ', fin:'ㄱ'} */
 export function partsOf(ch) {
   const c = ch.charCodeAt(0) - 0xac00;
-  return { initial: CHO[Math.floor(c / 588)], vowel: JUNG[Math.floor((c % 588) / 28)], fin: JONG[c % 28] };
+  return { vowel: JUNG[Math.floor((c % 588) / 28)], fin: JONG[c % 28] };
 }
-
-const kindOf = ({ vowel, fin }) => `${HORIZONTAL.includes(vowel) ? 'h' : 'v'}${fin ? 'f' : ''}`;
 
 /** 빈칸이 있는 글자 하나: 빈칸(첫 자음 자리) + 모음(+받침)을 실제 글자 모양대로 놓는다 */
 export function blankCell(ch) {
-  const parts = partsOf(ch);
-  return el('span', `bl-cell ${kindOf(parts)}`,
-    el('span', 'bl-box bl-target'),
-    el('span', 'bl-vow', parts.vowel),
-    ...(parts.fin ? [el('span', 'bl-fin', parts.fin)] : []));
-}
-
-/** 모음편: 빈칸은 모음 자리, 첫 자음(ㅇ)과 받침은 그대로 보인다 */
-export function blankVowelCell(ch) {
-  const parts = partsOf(ch);
-  return el('span', `bl-cell vb ${kindOf(parts)}`,
-    el('span', 'bl-cons', parts.initial),
-    el('span', 'bl-hole bl-target'),
-    ...(parts.fin ? [el('span', 'bl-fin', parts.fin)] : []));
+  const { vowel, fin } = partsOf(ch);
+  const kind = `${HORIZONTAL.includes(vowel) ? 'h' : 'v'}${fin ? 'f' : ''}`;
+  return el('span', `bl-cell ${kind}`,
+    el('span', 'bl-box'),
+    el('span', 'bl-vow', vowel),
+    ...(fin ? [el('span', 'bl-fin', fin)] : []));
 }
 
 export const blankScreen = defineGame({
@@ -65,7 +53,7 @@ export const blankScreen = defineGame({
       app.bar.setDots(round, ROUNDS);
       stage.replaceChildren(
         art('character', answer.key, { class: 'bl-pic' }),
-        el('div', 'bl-word', (VOLUME.kind === 'vowel' ? blankVowelCell : blankCell)(first), ...rest.map((ch) => el('span', 'bl-syl', ch))),
+        el('div', 'bl-word', blankCell(first), ...rest.map((ch) => el('span', 'bl-syl', ch))),
       );
       const others = shuffle(ANIMALS.filter((a) => a.key !== answer.key)).slice(0, CHOICES - 1);
       choices.replaceChildren(
@@ -107,7 +95,7 @@ export const blankScreen = defineGame({
       onStart: () => busy,
       onDrop: (piece, x, y) => {
         // 빈칸에 놓았거나, 끌지 않고 톡 눌렀으면 답을 낸다
-        if (elementAt(x, y, '.bl-target') || inside(piece.getBoundingClientRect(), x, y)) answerWith(piece);
+        if (elementAt(x, y, '.bl-box') || inside(piece.getBoundingClientRect(), x, y)) answerWith(piece);
       },
     });
 

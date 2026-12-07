@@ -46,7 +46,7 @@ export const VERSES = Object.freeze([
   { key: 'squirrel', L: 'ㄷ', t: 3, lines: [['디귿', '다람쥐', '다람', '다람', '다람쥐'], ['도토리를', '주워요'], ['달콤한', '도토리', '두', '개'], ['다람쥐', '다람쥐', '디귿', '디귿']] },
   { key: 'lion', L: 'ㅅ', t: 9, lines: [['시옷', '사자', '사자', '사자', '사자가'], ['살금살금', '걸어가요'], ['수풀', '속에', '숨었다가'], ['사자', '사자', '시옷', '시옷']] },
   { key: 'hippo', L: 'ㅎ', t: 18, lines: [['하마', '하마', '하마', '하마가'], ['하품을', '크게', '해요'], ['하하하', '웃는', '하마'], ['하마', '하마', '히읗', '히읗']] },
-  { key: 'elephant', L: 'ㅋ', t: 15, lines: [['코끼리', '코끼리', '코끼리', '코코랑'], ['커다란', '코로', '쿵쿵쿵'], ['코코는', '코끼리', '친구'], ['코끼리', '코끼리', '키읔', '키읔']] },
+  { key: 'elephant', L: 'ㅋ', t: 15, lines: [['코끼리', '코끼리', '코끼리', '코끼리랑'], ['커다란', '코로', '쿵쿵쿵'], ['코끼리는', '코끼리', '친구'], ['코끼리', '코끼리', '키읔', '키읔']] },
 ]);
 
 /** 줄 시작 시각(초): 사용자가 직접 찍어 확정한 값 24개 */
@@ -67,9 +67,9 @@ export const SCENES = Object.freeze([
   { animal: 'squirrel', before: [['pr tree1', 'tree']], props: [['pr ac1', 'acorn1'], ['pr ac2', 'acorn2'], ['nt n1', 'note1']] },
   { animal: 'lion', props: [['pr bush1', 'bush'], ['pr bush2', 'bush'], ['nt n3', 'note2']] },
   { animal: 'hippo', before: [['pr pond', 'pond']], props: [['nt n2', 'note1'], ['nt n4', 'note2']] },
-  { animal: null, props: [['nt n1', 'note1'], ['nt n3', 'note2'], ['nt n4', 'note1']] }, // 코코가 주인공인 마지막 절
+  { animal: null, props: [['nt n1', 'note1'], ['nt n3', 'note2'], ['nt n4', 'note1']] }, // 코끼리가 주인공인 마지막 절
 ]);
-/** 코코가 가운데 크게 나오는 절 번호 (없으면 -1). 1권은 마지막 절이 코끼리(코코) */
+/** 코끼리가 가운데 크게 나오는 절 번호 (없으면 -1). 1권은 마지막 절이 코끼리(코끼리) */
 export const KOKO_VERSE = 5;
 
 export const LINES = makeLines(VERSES);

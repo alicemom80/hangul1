@@ -4,11 +4,11 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-export const VOLUME_IDS = ['1', '2', '3'];
+export const VOLUME_IDS = ['1', '2', '3', '4']; // 1~3 자음편, 4 모음편 1권
 
 export function volumeId(env = process.env) {
   const id = env.VOLUME ?? '1';
-  if (!VOLUME_IDS.includes(id)) throw new Error(`[volume] VOLUME 은 1, 2, 3 중 하나여야 합니다: ${id}`);
+  if (!VOLUME_IDS.includes(id)) throw new Error(`[volume] VOLUME 은 ${VOLUME_IDS.join(', ')} 중 하나여야 합니다: ${id}`);
   return id;
 }
 

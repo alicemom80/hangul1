@@ -3,9 +3,27 @@
 // 사람이 보는 목록: docs/음성 목록.md (npm run voice:list 로 다시 만든다)
 import * as S from './script.js';
 import { MISSIONS } from '../app/playtime.js';
-import { ANIMALS, STICKERS, ACTIVITIES } from '@권자료';
+import { ANIMALS, STICKERS, ACTIVITIES, VOLUME } from '@권자료';
+import { NAME_OF, STAGES, lettersOf } from '../data/vowelPath.js';
 
 const line = (group, id, text) => ({ group, id, text });
+
+/** 모음 길 찾기(모음편)의 대사: 모음마다 문제·정답·오답 */
+function pathLines() {
+  if (VOLUME.kind !== 'vowel') return [];
+  const g = '모음 길 찾기';
+  const sides = STAGES.flatMap((s) => Object.values(s.sides));
+  const all = STAGES.flatMap(lettersOf);
+  return [
+    ...sides.map((v) => line(g, `path-make-${NAME_OF[v]}`, S.pathMake(v))),
+    ...all.map((v) => line(g, `path-ask-${NAME_OF[v]}`, S.pathAsk(v))),
+    ...all.map((v) => line(g, `path-right-${NAME_OF[v]}`, S.pathRight(v))),
+    ...STAGES.flatMap((s) => Object.values(s.sides).flatMap((made) => Object.values(s.sides)
+      .filter((t) => t !== made).map((t) => line(g, `path-make-wrong-${NAME_OF[made]}-${NAME_OF[t]}`, S.pathMakeWrong(made, t))))),
+    ...STAGES.flatMap((s) => lettersOf(s).flatMap((picked) => lettersOf(s)
+      .filter((t) => t !== picked).map((t) => line(g, `path-choose-wrong-${NAME_OF[picked]}-${NAME_OF[t]}`, S.pathChooseWrong(picked, t))))),
+  ];
+}
 
 function build() {
   return [
@@ -20,7 +38,7 @@ function build() {
     line('그림 퍼즐', 'puzzle-wrong', S.PUZZLE_WRONG),
     ...ANIMALS.map((a) => line('그림 퍼즐', `puzzle-done-${a.key}`, S.puzzleDone(a.name))),
 
-    ...ANIMALS.map((a) => line('소리 맞히기', `sound-ask-${a.key}`, S.soundAsk(a.first))),
+    ...ANIMALS.map((a) => line('소리 맞히기', `sound-ask-${a.key}`, S.soundAsk(S.soundCue(a)))),
     line('소리 맞히기', 'sound-retry', S.SOUND_RETRY),
     ...ANIMALS.map((a) => line('소리 맞히기', `sound-right-${a.key}`, S.soundRight(a.name))),
 
@@ -44,6 +62,8 @@ function build() {
     line('빈칸 채우기', 'blank-ask', S.BLANK_ASK),
     line('빈칸 채우기', 'blank-wrong', S.BLANK_WRONG),
     ...ANIMALS.map((a) => line('빈칸 채우기', `blank-right-${a.key}`, S.blankRight(a))),
+
+    ...pathLines(),
 
     ...STICKERS.map((a) => line('동물·스티커', `name-${a.key}`, a.name)),
     ...S.PRAISE.map((p, i) => line('칭찬', `praise-${i + 1}`, p)),

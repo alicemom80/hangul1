@@ -1,4 +1,4 @@
-// 시작 화면: 사바나 배경 위에 자음 글자들이 떠다니고, 코코와 제목, ▶
+// 시작 화면: 사바나 배경 위에 자음 글자들이 떠다니고, 코끼리와 제목, ▶
 import { h, art, roundButton } from '@공통/widgets/dom.js';
 import { ANIMALS, VOLUME } from '@권자료';
 import { GREETING } from '../audio/script.js';
@@ -63,7 +63,7 @@ export const startScreen = {
     root.append(
       ...FLOATERS.map(([ch, x, y, size, color, delay]) =>
         h('span', { class: 'floater', 'aria-hidden': 'true', style: `left:${x}%;top:${y}%;font-size:calc(${size}cqh * var(--ts, 1));color:${color};animation-delay:${delay}s` }, ch)),
-      art('character', 'koko-wave', { class: 'hero', alt: '코코' }),
+      art('character', 'koko-wave', { class: 'hero', alt: '코끼리' }),
       h('h1', {}, VOLUME.title, h('small', {}, VOLUME.subtitle)),
       roundButton('play', '시작', start),
       h('div', { class: 'credit above', 'aria-hidden': 'true' }, h('i', { class: 'igicon' }), 'instagram ', h('b', {}, '@alicemom80')),

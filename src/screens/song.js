@@ -2,7 +2,7 @@
 // 노래가 끝나면 스티커 한 장. 박자(LINE_STARTS)는 사용자가 직접 찍어 확정한 값이다.
 import { h, art } from '@공통/widgets/dom.js';
 import { VERSES, LINES, LINE_STARTS, LYRIC_END, SCENES, KOKO_VERSE, VOLUME, initialOf } from '@권자료';
-import { hasTiming, estimateTiming } from '../data/zooCommon.js';
+import { hasTiming, estimateTiming, vowelOf } from '../data/zooCommon.js';
 import { SONG_END } from '../audio/script.js';
 import { stopVoice } from '../audio/voice.js';
 import { artUrl } from '../art/registry.js';
@@ -87,7 +87,8 @@ export const songScreen = {
       words.forEach((w) => {
         const word = h('div', { class: 'word' });
         [...w].forEach((ch) => {
-          const isTarget = initialOf(ch) === target;
+          // 자음편: 이 절의 첫소리로 시작하는 글자 / 모음편: 이 절의 모음이 들어 있는 글자
+          const isTarget = VOLUME.kind === 'vowel' ? vowelOf(ch) === L : initialOf(ch) === target;
           const a = s + k * seg;
           const b = a + seg;
           sylT.push([a, b, isTarget]);
@@ -108,7 +109,7 @@ export const songScreen = {
       [...vb.children].forEach((b, k) => b.classList.toggle('on', k === v));
       scenes.forEach((sc, k) => sc.classList.toggle('on', k === v));
       big.textContent = VERSES[v].L;
-      koko.classList.toggle('hero', v === KOKO_VERSE); // 코코가 주인공인 절(1권 마지막)은 가운데 크게
+      koko.classList.toggle('hero', v === KOKO_VERSE); // 코끼리가 주인공인 절(1권 마지막)은 가운데 크게
       koko.src = artUrl('character', v === LAST_VERSE ? 'koko-cheer' : 'koko-idle');
     }
 

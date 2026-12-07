@@ -3,12 +3,14 @@ import { describe, test, expect } from 'vitest';
 import * as vol1 from '../../src/data/zoo1.js';
 import * as vol2 from '../../src/data/zoo2.js';
 import * as vol3 from '../../src/data/zoo3.js';
+import * as vol4 from '../../src/data/zoo4.js';
 import { estimateTiming, hasTiming, initialOf } from '../../src/data/zooCommon.js';
 import { splitEven } from '../../src/games/tag.js';
 import { artUrl } from '../../src/art/registry.js';
 import { existsSync } from 'node:fs';
 
-const VOLUMES = [['1권', vol1, 6], ['2권', vol2, 6], ['3권', vol3, 7]];
+const VOLUMES = [['1권', vol1, 6], ['2권', vol2, 6], ['3권', vol3, 7], ['모음 1권', vol4, 6]];
+const CONSONANT = [vol1, vol2, vol3]; // 자음편 1~3권 (모음편은 스티커북·배경이 따로라 서로 겹쳐도 된다)
 
 describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
   test(`동물 ${count}마리, 절·장면 수가 같고 key 가 겹치지 않는다`, () => {
@@ -45,14 +47,14 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
     vol.LINES.forEach((l) => expect(l.words.join('').length, l.words.join(' ')).toBeLessThanOrEqual(15));
   });
 
-  test('장면의 동물은 그 절의 동물 (코코 절은 null)', () => {
+  test('장면의 동물은 그 절의 동물 (코끼리 절은 null)', () => {
     vol.SCENES.forEach((s, i) => {
       if (s.animal !== null) expect(s.animal).toBe(vol.ANIMALS[i].key);
     });
   });
 
   test('이름표: 저장 키와 노래 파일 모양', () => {
-    expect(vol.VOLUME.storageKey).toMatch(/^hangul-consonant-vol\d$/);
+    expect(vol.VOLUME.storageKey).toMatch(/^hangul-(consonant|vowel)-vol\d$/);
     expect(vol.VOLUME.songFile).toMatch(/\.mp3$/);
     expect(vol.VOLUME.songBg).toMatch(/^song-bg/);
   });
@@ -64,13 +66,17 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
   });
 });
 
-test('권마다 저장 키·노래 파일·노래 배경이 서로 다르다', () => {
-  const vols = [vol1, vol2, vol3].map((v) => v.VOLUME);
-  ['storageKey', 'songFile', 'songBg'].forEach((k) => expect(new Set(vols.map((v) => v[k])).size).toBe(3));
+test('권마다 저장 키·노래 파일이 서로 다르다 (기록이 섞이지 않게)', () => {
+  const vols = VOLUMES.map(([, v]) => v.VOLUME);
+  ['storageKey', 'songFile'].forEach((k) => expect(new Set(vols.map((v) => v[k])).size).toBe(vols.length));
 });
 
-test('1·2·3권 동물 key 가 서로 겹치지 않는다 (그림 파일 이름이 겹치지 않게)', () => {
-  const keys = [vol1, vol2, vol3].flatMap((v) => v.ANIMALS.map((a) => a.key));
+test('자음편 1~3권은 노래 배경도 서로 다르다', () => {
+  expect(new Set(CONSONANT.map((v) => v.VOLUME.songBg)).size).toBe(3);
+});
+
+test('모든 권의 동물 key 가 서로 겹치지 않는다 (그림 파일 이름이 겹치지 않게)', () => {
+  const keys = VOLUMES.flatMap(([, v]) => v.ANIMALS.map((a) => a.key));
   expect(new Set(keys).size).toBe(keys.length);
 });
 
@@ -109,26 +115,26 @@ describe('스티커 동물 (이 권 동물 + 덤)', () => {
   const stickersOf = (v) => v.STICKERS.map((a) => a.key);
 
   test('이 권 동물이 앞에 오고, 덤 동물에는 이름이 있다', () => {
-    [vol1, vol2, vol3].forEach((v) => {
+    VOLUMES.forEach(([, v]) => {
       expect(stickersOf(v).slice(0, v.ANIMALS.length)).toEqual(v.ANIMALS.map((a) => a.key));
       v.STICKERS.forEach((a) => expect(a.name, a.key).toMatch(/\S/));
       expect(new Set(stickersOf(v)).size).toBe(v.STICKERS.length);
     });
   });
 
-  test('1·2·3권 스티커가 서로 겹치지 않는다 (같은 동물이 두 권에 들어가지 않게)', () => {
-    const all = [vol1, vol2, vol3].flatMap(stickersOf);
+  test('자음편 1·2·3권 스티커가 서로 겹치지 않는다 (같은 동물이 두 권에 들어가지 않게)', () => {
+    const all = CONSONANT.flatMap(stickersOf);
     expect(new Set(all).size).toBe(all.length);
   });
 
-  test('권마다 30마리 이상이고 서로 비슷한 수로 나뉜다', () => {
-    const sizes = [vol1, vol2, vol3].map((v) => v.STICKERS.length);
-    sizes.forEach((n) => expect(n).toBeGreaterThanOrEqual(30));
+  test('권마다 30마리 이상이고, 자음편 세 권은 서로 비슷한 수로 나뉜다', () => {
+    VOLUMES.forEach(([, v]) => expect(v.STICKERS.length).toBeGreaterThanOrEqual(30));
+    const sizes = CONSONANT.map((v) => v.STICKERS.length);
     expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(2);
   });
 
   test('스티커마다 그림 파일(public/images/characters/<key>.webp)이 있다', () => {
-    [vol1, vol2, vol3].flatMap((v) => v.STICKERS).forEach((a) =>
+    VOLUMES.flatMap(([, v]) => v.STICKERS).forEach((a) =>
       expect(existsSync(new URL(`../../public/images/characters/${a.key}.webp`, import.meta.url)), a.key).toBe(true));
   });
 });

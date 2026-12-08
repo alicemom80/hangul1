@@ -280,7 +280,7 @@
 }
 
 /* ----- 소리 맞히기 ----- */
-.sd-koko {
+.sd-elephant {
   position: absolute;
   left: 4cqh;
   bottom: 3cqh;
@@ -400,17 +400,17 @@
   -webkit-text-stroke: 0.4cqh var(--ink);
   paint-order: stroke fill;
 }
-.cl-koko {
+.cl-elephant {
   position: absolute;
   left: 92cqh;
   bottom: 4cqh;
   height: 66cqh;
   touch-action: manipulation;
 }
-.cl-koko img {
+.cl-elephant img {
   height: 100%;
 }
-.cl-koko.hit img {
+.cl-elephant.hit img {
   animation: hit 0.28s ease-out;
 }
 @keyframes hit {

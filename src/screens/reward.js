@@ -16,7 +16,7 @@ export const rewardScreen = {
     };
     root.append(
       h('div', { class: 'glowbg', 'aria-hidden': 'true' }),
-      art('character', 'koko-cheer', { class: 'rw-koko', alt: '' }),
+      art('character', 'elephant-cheer', { class: 'rw-elephant', alt: '' }),
       h('div', { class: 'rw-sticker' },
         art('prop', 'slot', { class: 'rw-slot' }),
         art('character', animal.key, { class: 'rw-animal', alt: animal.name })),

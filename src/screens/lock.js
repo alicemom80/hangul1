@@ -21,7 +21,7 @@ export const lockScreen = {
     root.append(
       art('background', 'night-base', { class: 'lockbg', 'aria-hidden': 'true' }), // 밤하늘 그림 (별·달이 그려져 있다)
       h('div', { class: 'zzz', 'aria-hidden': 'true' }, 'Z z z'),
-      art('character', 'koko-sleepy', { class: 'sleepy', alt: '잠든 코끼리' }),
+      art('character', 'elephant-sleepy', { class: 'sleepy', alt: '잠든 코끼리' }),
       h('p', {}, LOCK_TEXT),
       h('p', { class: 'mission' }, mission),
       ...(capReached(app.progress) ? [] : [hold]), // 하루 최대 시간을 다 쓰면 풀기 버튼이 없다

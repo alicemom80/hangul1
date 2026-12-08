@@ -63,7 +63,7 @@ export const startScreen = {
     root.append(
       ...FLOATERS.map(([ch, x, y, size, color, delay]) =>
         h('span', { class: 'floater', 'aria-hidden': 'true', style: `left:${x}%;top:${y}%;font-size:calc(${size}cqh * var(--ts, 1));color:${color};animation-delay:${delay}s` }, ch)),
-      art('character', 'koko-wave', { class: 'hero', alt: '코끼리' }),
+      art('character', 'elephant-wave', { class: 'hero', alt: '코끼리' }),
       h('h1', {}, VOLUME.title, h('small', {}, VOLUME.subtitle)),
       roundButton('play', '시작', start),
       h('div', { class: 'credit above', 'aria-hidden': 'true' }, h('i', { class: 'igicon' }), 'instagram ', h('b', {}, '@alicemom80')),

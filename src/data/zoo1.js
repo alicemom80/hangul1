@@ -70,6 +70,6 @@ export const SCENES = Object.freeze([
   { animal: null, props: [['nt n1', 'note1'], ['nt n3', 'note2'], ['nt n4', 'note1']] }, // 코끼리가 주인공인 마지막 절
 ]);
 /** 코끼리가 가운데 크게 나오는 절 번호 (없으면 -1). 1권은 마지막 절이 코끼리(코끼리) */
-export const KOKO_VERSE = 5;
+export const ELEPHANT_VERSE = 5;
 
 export const LINES = makeLines(VERSES);

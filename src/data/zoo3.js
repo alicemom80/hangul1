@@ -65,6 +65,6 @@ export const SCENES = Object.freeze([
   { animal: 'starling', props: [['nt n1', 'note2'], ['nt n4', 'note1']] },
 ]);
 /** 코끼리가 가운데 크게 나오는 절 번호 (3권에는 코끼리 절이 없어서 -1) */
-export const KOKO_VERSE = -1;
+export const ELEPHANT_VERSE = -1;
 
 export const LINES = makeLines(VERSES);

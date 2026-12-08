@@ -1,0 +1,314 @@
+/* 모음편 3권(글자 합치기) 놀이 화면. 놀이판은 160 × 100 cqh. 카드·귀 버튼·판은 vowel.css 의 pt-* 를 함께 쓴다. */
+
+.sy-big {
+  font-size: calc(30cqh * var(--ts, 1));
+  line-height: 1;
+  color: var(--ink);
+  animation: pop 0.35s ease-out;
+}
+.sy-glyph {
+  font-size: calc(20cqh * var(--ts, 1));
+  line-height: 1;
+  color: var(--ink);
+}
+/* 3권 놀이의 움직이는 조각들: 틀리면 흔들리고, 힌트면 반짝이고, 쓰고 나면 사라진다 (다른 권 놀이에는 영향 없음) */
+:is(.sy-piece, .tr-car, .wd-card, .bg-cell, .st-stone).shake { animation: shk 0.45s; }
+:is(.sy-piece, .tr-car, .wd-card, .bg-cell, .st-stone).hint { animation: pulse 0.6s ease-in-out infinite; box-shadow: 0 0 0 1cqh #ffd23f; }
+:is(.sy-piece, .wd-card).gone { visibility: hidden; }
+
+/* ----- 글자 합체: 모음 옆(side) 또는 위(below)의 점선 자리에 자음을 놓는다 ----- */
+.sy-cell {
+  position: relative;
+  width: 40cqh;
+  height: 40cqh;
+  display: grid;
+  gap: 1cqh;
+  font-size: calc(22cqh * var(--ts, 1));
+  line-height: 1;
+  color: var(--ink);
+}
+.sy-cell.side { grid-template-columns: 1fr 1fr; align-items: center; }
+.sy-cell.below { grid-template-rows: 1fr 1fr; justify-items: center; }
+.sy-slot {
+  display: grid;
+  place-items: center;
+  width: 18cqh;
+  height: 18cqh;
+  box-sizing: border-box;
+  border: 0.7cqh dashed #2a4bd7;
+  border-radius: 3cqh;
+  background: #e8ecff;
+  color: #e8862f;
+  justify-self: center;
+}
+.sy-slot.filled { border-style: solid; border-color: #f2a31f; background: #fff3d6; }
+.sy-vowel { display: grid; place-items: center; color: #3b8fd6; }
+.sy-piece {
+  position: relative;
+  width: 20cqh;
+  height: 20cqh;
+  display: grid;
+  place-items: center;
+  font-size: calc(15cqh * var(--ts, 1));
+  line-height: 1;
+  color: #e8862f;
+  background: #fff8dc;
+  border: 0.8cqh solid #f2b32f;
+  border-radius: 4cqh;
+  box-shadow: 0 1.2cqh 0 #e39a12;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.25s;
+}
+.sy-piece::before { content: ''; position: absolute; inset: -4cqh; }
+.sy-piece.drag { z-index: 8; }
+.pt-tray:has(.sy-piece) { gap: 8cqh; }
+
+/* ----- 소리 기차: 기관차 + 객차. 객차 위에 자모를 쓴다 ----- */
+.tr-board { gap: 0; justify-content: center; align-items: flex-end; padding-bottom: 6cqh; box-sizing: border-box; } /* 기관차와 객차 자리의 바퀴 높이를 맞춘다 */
+.tr-tray { gap: 6cqh; }
+.tr-engine,
+.tr-car {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.tr-engine .tr-img { height: 34cqh; }
+.tr-car .tr-img { height: 20cqh; }
+.tr-board .tr-car .tr-img { height: 26cqh; }
+.tr-label {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 11cqh;
+  padding: 0.5cqh 1.5cqh;
+  font-size: calc(10cqh * var(--ts, 1));
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink);
+  background: #fffdf3;
+  border: 0.6cqh solid #8a5a2b;
+  border-radius: 2cqh;
+}
+.tr-engine .tr-label { top: 2%; left: 58%; font-size: calc(12cqh * var(--ts, 1)); }
+/* 객차가 올 자리: 객차 몸통 크기로, 바퀴 위 높이에 둬서 기관차 몸통과 나란히 보이게 */
+.tr-hitch {
+  width: 32cqh;
+  height: 17cqh;
+  margin-bottom: 7cqh;
+  box-sizing: border-box;
+  border: 0.7cqh dashed #2a4bd7;
+  border-radius: 3cqh;
+  background: #e8ecff;
+  margin-left: 1cqh;
+}
+.tr-car.hooked { margin-left: 1cqh; animation: pop 0.35s ease-out; }
+
+/* ----- 이름 완성: 동물 그림 + 이름 칸, 아래에 글자 카드 ----- */
+.wd-board { gap: 6cqh; }
+.wd-pic { height: 38cqh; max-width: 50cqh; object-fit: contain; }
+.wd-slots { display: flex; gap: 2cqh; }
+.wd-slot {
+  width: 17cqh;
+  height: 19cqh;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 0.7cqh dashed #2a4bd7;
+  border-radius: 3cqh;
+  background: #e8ecff;
+  font-size: calc(14cqh * var(--ts, 1));
+  color: var(--ink);
+}
+.wd-slot.filled { border-style: solid; border-color: #58b947; background: #d9f7c8; animation: pop 0.3s ease-out; }
+.wd-tray { gap: 3cqh; }
+.wd-card { width: 20cqh; height: 22cqh; }
+.wd-card .sy-glyph { font-size: calc(14cqh * var(--ts, 1)); }
+
+/* ----- 글자 빙고: 빙고 판 그림 위에 3x3 글자 칸 ----- */
+.bg-board {
+  position: absolute;
+  left: 50%;
+  top: 6cqh;
+  width: 64cqh;
+  height: 64cqh;
+  transform: translateX(-50%);
+}
+.bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.bg-grid {
+  position: absolute;
+  inset: 7%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3%;
+}
+.bg-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 3cqh;
+}
+.bg-cell .sy-glyph { font-size: calc(12cqh * var(--ts, 1)); }
+.bg-stamp { position: absolute; inset: 10%; width: 80%; height: 80%; object-fit: contain; opacity: 0.55; animation: pop 0.3s ease-out; pointer-events: none; }
+.bg-board.bingo { animation: pulse 0.5s ease-in-out 3; }
+.bg-tray { top: 74cqh; height: 22cqh; }
+
+/* ----- 글자 다이얼: [자음 돌림판] + [모음 돌림판] = [글자], 아래에 "돌려요!" 버튼과 나온 동물 ----- */
+.dl-board {
+  position: absolute;
+  inset: 12cqh 16cqh 15cqh; /* 오른쪽 아래 뒤로 버튼과 겹치지 않게 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.8cqh solid #3b8fd6;
+  border-radius: 5cqh;
+}
+.dl-grid {
+  display: grid;
+  grid-template-columns: auto auto auto auto auto;
+  align-items: center;
+  justify-items: center;
+  column-gap: 3cqh;
+  row-gap: 2cqh;
+}
+.dl-face { position: relative; width: 34cqh; height: 34cqh; display: grid; place-items: center; }
+.dl-face.stop { animation: pop 0.35s ease-out; }
+.dl-wheel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.dl-label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 15cqh;
+  height: 15cqh;
+  font-size: calc(12cqh * var(--ts, 1));
+  line-height: 1;
+  color: var(--ink);
+  background: #fffdf3;
+  border: 0.7cqh solid #8a5a2b;
+  border-radius: 50%;
+}
+.dl-op { font-size: calc(10cqh * var(--ts, 1)); color: #8a5a2b; }
+.dl-result { font-size: calc(24cqh * var(--ts, 1)); min-width: 26cqh; text-align: center; }
+.dl-result.pop { animation: pop 0.35s ease-out; }
+/* 버튼은 두 돌림판 가운데 아래 */
+.dl-spin {
+  grid-column: 1 / 4;
+  height: 15cqh;
+  padding: 0 7cqh;
+  font: inherit;
+  font-size: calc(8cqh * var(--ts, 1));
+  color: #fff;
+  background: #ff8a3c;
+  border: 0;
+  border-radius: 8cqh;
+  box-shadow: 0 1.2cqh 0 #d4661c;
+}
+.dl-spin:disabled { filter: grayscale(0.6) brightness(0.95); }
+/* 나온 글자로 이름이 시작하는 동물: 글자 아래에 크게 (자리는 늘 잡아 둬서 버튼이 움직이지 않게) */
+.dl-animal { grid-column: 4 / 6; justify-self: end; width: 34cqh; height: 31cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5cqh; }
+.dl-pic { height: 23cqh; animation: pop 0.35s ease-out; }
+.dl-name { font-size: calc(6cqh * var(--ts, 1)); color: var(--ink); white-space: nowrap; }
+
+/* ----- 징검다리: 개울 위 징검돌 3개, 코끼리가 왼쪽에서 오른쪽으로 건너간다 ----- */
+.st-row {
+  position: absolute;
+  left: 30cqh;
+  right: 14cqh;
+  top: 58cqh;
+  height: 26cqh;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+.st-stone {
+  position: relative;
+  width: 30cqh;
+  height: 22cqh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.st-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.st-label {
+  position: relative;
+  font-size: calc(12cqh * var(--ts, 1));
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0.5cqh 0 #33415c, 0 0 1cqh #33415c;
+}
+.st-stone.right { animation: pop 0.35s ease-out; }
+.st-stone.hint { border-radius: 50%; }
+.st-hero {
+  position: absolute;
+  left: 2cqh;
+  top: 34cqh;
+  height: 30cqh;
+  transition: left 0.6s ease-in-out, top 0.6s ease-in-out;
+  pointer-events: none;
+}
+.st-hero.on { top: 38cqh; }
+.st-hero.done { animation: pop 0.5s ease-out 2; }
+.st-tray { position: absolute; right: 4cqh; top: 18cqh; }
+
+/* ----- 가나다 표 (덤 화면): 자음 8칸 가로 × 모음 6줄 세로. 4:3 화면에서도 설정·뒤로 버튼과 겹치지 않는 크기 ----- */
+.gt-grid {
+  position: absolute;
+  left: 50%;
+  top: 15cqh;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(9, 12cqh);
+  grid-template-rows: repeat(7, 9cqh);
+  gap: 1cqh;
+}
+.gt-head,
+.gt-cell {
+  display: grid;
+  place-items: center;
+  border-radius: 2cqh;
+  font-size: calc(6.5cqh * var(--ts, 1));
+  line-height: 1;
+}
+.gt-head { transition: transform 0.2s, box-shadow 0.2s; }
+.gt-cons { color: #fff; background: #f2a31f; box-shadow: 0 0.6cqh 0 #c97f0c; }
+.gt-vowel { color: #fff; background: #3b8fd6; box-shadow: 0 0.6cqh 0 #2a6fae; }
+.gt-head.lit { transform: scale(1.12); box-shadow: 0 0 0 0.7cqh #ffd23f; }
+.gt-cell {
+  padding: 0;
+  color: var(--ink);
+  background: #fffdf3;
+  border: 0.5cqh solid #e3c98f;
+  box-shadow: 0 0.6cqh 0 rgba(58, 42, 28, 0.18);
+}
+.gt-cell.pop { animation: pop 0.35s ease-out; background: #fff3d6; }
+
+/* 메뉴의 가나다 표 버튼 (3권만): 놀이 8개 아래 왼쪽 구석 */
+.menu-bonus {
+  position: absolute;
+  left: 3cqh;
+  bottom: 3cqh;
+  width: 16cqh;
+  height: 15.2cqh;
+  padding: 0;
+  border: 0;
+  background: none;
+  filter: drop-shadow(0 0.6cqh 0 rgba(58, 42, 28, 0.25));
+}
+.menu-bonus > img { width: 100%; height: 100%; display: block; pointer-events: none; }
+
+/* 글자와 함께 나오는 낱말 그림 (다이얼): 그림 아래에 이름, 긴 이름은 글자를 줄인다 */
+.dl-fig { display: flex; flex-direction: column; align-items: center; gap: 0.5cqh; }
+.dl-name.long { font-size: calc(3.8cqh * var(--ts, 1)); }
+.pt-name.long { font-size: calc(3.6cqh * var(--ts, 1)); }

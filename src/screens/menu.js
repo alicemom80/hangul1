@@ -4,6 +4,7 @@ import { ACTIVITIES } from '@권자료';
 import { MENU_ASK } from '../audio/script.js';
 
 const IMAGE = { w: 1536, h: 1024 };
+const HAS_TABLE = ACTIVITIES.some((a) => a.key === 'combine');
 
 /** 그림을 stage에 cover로 놓았을 때 그림 좌표 → 화면 좌표 (배경 그림을 꽉 채워 놓는 계산) */
 export function coverMap(stageW, stageH, image = IMAGE) {
@@ -19,7 +20,7 @@ const PENCIL = `<svg class="card-pencil" viewBox="0 0 60 120" aria-hidden="true"
   <rect x="12" y="2" width="36" height="8" rx="3" fill="#c9ccd4" stroke="#3a2a1c" stroke-width="3"/>
 </svg>`;
 
-/** 그림에 없는 두 놀이의 버튼 속 그림 */
+/** 그림에 없는 두 놀이의 버튼 속 그림 (모음 길 찾기·모음 더하기는 props/menu-path.webp, menu-add.webp 그림을 쓴다) */
 const EXTRA_ART = {
   write: () => {
     const wrap = h('div', { class: 'card-art' });
@@ -46,6 +47,11 @@ export const menuScreen = {
       );
     });
     root.append(h('div', { class: 'menu-grid' }, ...cards));
+    // 덤: 가나다 표 (글자 합치기 권에만 있다. menu-table 그림도 그 권에만 등록되어 있다)
+    if (HAS_TABLE) {
+      root.append(h('button', { class: 'menu-bonus press', 'aria-label': '가나다 표', onclick: () => { app.sfx.pop(); app.go('table'); } },
+        art('prop', 'menu-table')));
+    }
     if (params.ask) app.say(MENU_ASK);
   },
 };

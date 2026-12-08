@@ -2,7 +2,7 @@
 .glowbg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, rgba(255, 246, 216, 0.95), rgba(255, 246, 216, 0) 58%); pointer-events: none; }
 /* 보상 */
 .screen.reward { justify-content: center; gap: 2cqh; }
-.rw-koko { position: absolute; left: 50%; margin-left: -84cqh; bottom: 8cqh; height: 44cqh; animation: bob 1.4s ease-in-out infinite; }
+.rw-elephant { position: absolute; left: 50%; margin-left: -84cqh; bottom: 8cqh; height: 44cqh; animation: bob 1.4s ease-in-out infinite; }
 .rw-sticker { position: relative; width: 52cqh; height: 52cqh; animation: pop-in 0.7s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .rw-slot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .rw-animal { position: absolute; left: 50%; top: 50%; max-width: 66%; max-height: 66%; transform: translate(-50%, -50%); }

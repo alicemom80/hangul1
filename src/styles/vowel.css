@@ -1,0 +1,229 @@
+/* ----- 모음편 전용 ----- */
+
+/* 빈칸 채우기(모음편): 첫 자음(ㅇ)은 그대로 보이고, 모음 자리가 빈칸. 칸 크기는 --bs 기준이라 글자 크기 보정에 흔들리지 않는다 */
+.bl-cons {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.bl-hole {
+  box-sizing: border-box;
+  border: 0.5cqh dashed #2a4bd7;
+  border-radius: 1.4cqh;
+  background: #e8ecff;
+}
+/* 세로 모음(이): ㅇ은 왼쪽, 빈칸은 오른쪽 */
+.bl-cell.vb.v .bl-cons { left: calc(var(--bs) * 0.02); top: calc(var(--bs) * 0.2); width: calc(var(--bs) * 0.5); height: calc(var(--bs) * 0.6); font-size: 0.7em; }
+.bl-cell.vb.v .bl-hole { left: calc(var(--bs) * 0.6); top: calc(var(--bs) * 0.12); width: calc(var(--bs) * 0.32); height: calc(var(--bs) * 0.76); }
+/* 세로 모음 + 받침(악, 얼): ㅇ은 왼쪽 위, 빈칸은 오른쪽 위, 받침은 아래 */
+.bl-cell.vb.vf .bl-cons { left: calc(var(--bs) * 0.0); top: calc(var(--bs) * 0.02); width: calc(var(--bs) * 0.5); height: calc(var(--bs) * 0.46); font-size: 0.68em; }
+.bl-cell.vb.vf .bl-hole { left: calc(var(--bs) * 0.6); top: calc(var(--bs) * 0.0); width: calc(var(--bs) * 0.36); height: calc(var(--bs) * 0.5); }
+/* 가로 모음(오, 우): ㅇ은 위, 빈칸은 아래 */
+.bl-cell.vb.h .bl-cons { left: calc(var(--bs) * 0.1); top: calc(var(--bs) * 0.0); width: calc(var(--bs) * 0.8); height: calc(var(--bs) * 0.5); font-size: 0.72em; }
+.bl-cell.vb.h .bl-hole { left: calc(var(--bs) * 0.16); top: calc(var(--bs) * 0.6); width: calc(var(--bs) * 0.68); height: calc(var(--bs) * 0.3); }
+/* 가로 모음 + 받침(은): ㅇ은 위, 빈칸은 가운데, 받침은 아래 */
+.bl-cell.vb.hf .bl-cons { left: calc(var(--bs) * 0.1); top: calc(var(--bs) * -0.06); width: calc(var(--bs) * 0.8); height: calc(var(--bs) * 0.36); font-size: 0.6em; }
+.bl-cell.vb.hf .bl-hole { left: calc(var(--bs) * 0.14); top: calc(var(--bs) * 0.42); width: calc(var(--bs) * 0.72); height: calc(var(--bs) * 0.2); }
+.bl-cell.vb.hf .bl-fin { left: calc(var(--bs) * 0.1); top: calc(var(--bs) * 0.66); width: calc(var(--bs) * 0.8); height: calc(var(--bs) * 0.36); font-size: 0.6em; } /* 받침은 ㅇ과 같은 크기로 가운데 */
+
+/* ----- 모음 더하기 (모음편 2권) ----- */
+.pt-board.ad-board { top: 8cqh; height: 50cqh; gap: 20cqh; }
+.pt-tray.ad-tray { top: 62cqh; height: 34cqh; }
+.ad-fig {
+  position: relative;
+  width: 36cqh;
+  height: 40cqh;
+  transform: scale(0.85);
+}
+.ad-bar,
+.ad-s0,
+.ad-slot,
+.ad-piece {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 2.5cqh;
+  transition: left 0.3s, top 0.3s;
+}
+.ad-bar,
+.ad-s0 { background: #3b8fd6; }
+.ad-slot {
+  border: 0.6cqh dashed #2a4bd7;
+  background: #e8ecff;
+}
+.ad-slot::before {
+  content: '';
+  position: absolute;
+  inset: -5cqh; /* 손가락이 조금 빗나가도 닿도록 누르는 자리를 넓힌다 */
+}
+.ad-slot.filled { background: #f2a31f; border: 0.6cqh solid #f2a31f; }
+.ad-fig.hint .ad-slot { animation: pulse 0.6s ease-in-out infinite; border-color: #f2a31f; box-shadow: 0 0 0 1cqh #ffd23f; }
+.ad-fig.shake { animation: shk 0.45s; }
+
+/* 짧은 막대 + 세로 모음(ㅏ ㅓ → ㅑ ㅕ): 완성된 모양(막대 두 개가 위아래로 고르게)에서 하나만 비워 둔다 */
+.ad-fig.short.k-a .ad-bar { left: 10cqh; top: 0; width: 5cqh; height: 40cqh; }
+.ad-fig.short.k-a .ad-s0 { left: 15cqh; top: 9cqh; width: 12cqh; height: 5cqh; }
+.ad-fig.short.k-a .ad-slot { left: 15cqh; top: 26cqh; width: 12cqh; height: 5cqh; }
+.ad-fig.short.k-eo .ad-bar { left: 21cqh; top: 0; width: 5cqh; height: 40cqh; }
+.ad-fig.short.k-eo .ad-s0 { left: 9cqh; top: 9cqh; width: 12cqh; height: 5cqh; }
+.ad-fig.short.k-eo .ad-slot { left: 9cqh; top: 26cqh; width: 12cqh; height: 5cqh; }
+/* 짧은 막대 + 가로 모음(ㅗ ㅜ → ㅛ ㅠ): 마찬가지로 완성된 모양에서 하나만 비워 둔다 */
+.ad-fig.short.k-o .ad-bar { left: 3cqh; top: 24cqh; width: 30cqh; height: 5cqh; }
+.ad-fig.short.k-o .ad-s0 { left: 8cqh; top: 12cqh; width: 5cqh; height: 12cqh; }
+.ad-fig.short.k-o .ad-slot { left: 23cqh; top: 12cqh; width: 5cqh; height: 12cqh; }
+.ad-fig.short.k-u .ad-bar { left: 3cqh; top: 11cqh; width: 30cqh; height: 5cqh; }
+.ad-fig.short.k-u .ad-s0 { left: 8cqh; top: 16cqh; width: 5cqh; height: 12cqh; }
+.ad-fig.short.k-u .ad-slot { left: 23cqh; top: 16cqh; width: 5cqh; height: 12cqh; }
+/* 긴 막대 + 세로 모음(ㅏ ㅓ → ㅐ ㅔ) */
+.ad-fig.long.k-a .ad-bar { left: 8cqh; top: 0; width: 5cqh; height: 40cqh; }
+.ad-fig.long.k-a .ad-s0 { left: 13cqh; top: 17.5cqh; width: 6cqh; height: 5cqh; }
+.ad-fig.long.k-a .ad-slot { left: 19cqh; top: 0; width: 5cqh; height: 40cqh; }
+.ad-fig.long.k-eo .ad-bar { left: 18cqh; top: 0; width: 5cqh; height: 40cqh; }
+.ad-fig.long.k-eo .ad-s0 { left: 6cqh; top: 17.5cqh; width: 12cqh; height: 5cqh; }
+.ad-fig.long.k-eo .ad-slot { left: 28cqh; top: 0; width: 5cqh; height: 40cqh; }
+
+/* 더할 막대 (아래 쟁반에 놓여 있다가 끌어 붙인다) */
+.ad-piece {
+  position: relative;
+  background: #f2a31f;
+  box-shadow: 0 1cqh 0 #c9820c;
+  touch-action: none;
+  cursor: grab;
+}
+.ad-piece::before {
+  content: '';
+  position: absolute;
+  inset: -5cqh;
+}
+.ad-piece.short-v { width: 14cqh; height: 6cqh; }
+.ad-piece.short-h { width: 6cqh; height: 14cqh; }
+.ad-piece.long { width: 6cqh; height: 32cqh; }
+.ad-piece.drag { z-index: 8; }
+.ad-piece.gone { visibility: hidden; }
+.ad-piece.shake { animation: shk 0.45s; }
+
+/* ----- 모음 길 찾기 ----- */
+.pt-board {
+  position: absolute;
+  left: 20cqh;
+  top: 12cqh;
+  width: 120cqh;
+  height: 52cqh;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8cqh;
+  background: rgba(255, 255, 255, 0.92);
+  border: 0.8cqh solid #3b8fd6;
+  border-radius: 5cqh;
+}
+.pt-tray {
+  position: absolute;
+  left: 20cqh;
+  top: 68cqh;
+  width: 120cqh;
+  height: 26cqh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24cqh;
+}
+.pt-glyph {
+  font-size: calc((26cqh) * var(--ts, 1));
+  line-height: 1;
+  color: var(--ink);
+}
+.pt-fig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1cqh;
+}
+.pt-pic {
+  height: 32cqh;
+  max-width: 40cqh;
+  object-fit: contain;
+}
+.pt-name {
+  font-size: calc((9cqh) * var(--ts, 1));
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* 붙이기: 기준 막대(파랑) + 짧은 막대를 붙일 자리(점선) */
+.pt-base {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #3b8fd6;
+  border-radius: 3cqh;
+}
+.pt-board.v .pt-base { width: 6cqh; height: 38cqh; }
+.pt-board.h .pt-base { width: 40cqh; height: 6cqh; }
+.pt-slot {
+  position: absolute;
+  box-sizing: border-box;
+  border: 0.6cqh dashed #2a4bd7;
+  border-radius: 2.5cqh;
+  background: #e8ecff;
+}
+.pt-slot::before,
+.pt-piece::before {
+  content: '';
+  position: absolute;
+  inset: -5cqh; /* 손가락이 조금 빗나가도 닿도록 누르는 자리를 넓힌다 */
+}
+.pt-board.v .pt-slot { width: 18cqh; height: 6cqh; top: 50%; margin-top: -3cqh; }
+.pt-board.v .pt-slot.right { left: calc(50% + 3cqh); }
+.pt-board.v .pt-slot.left { right: calc(50% + 3cqh); }
+.pt-board.h .pt-slot { width: 6cqh; height: 14cqh; left: 50%; margin-left: -3cqh; }
+.pt-board.h .pt-slot.up { bottom: calc(50% + 3cqh); }
+.pt-board.h .pt-slot.down { top: calc(50% + 3cqh); }
+.pt-slot.filled { background: #f2a31f; border: 0.6cqh solid #f2a31f; }
+.pt-slot.hint { animation: pulse 0.6s ease-in-out infinite; border-color: #f2a31f; box-shadow: 0 0 0 1cqh #ffd23f; }
+.pt-piece {
+  position: relative;
+  background: #f2a31f;
+  border-radius: 2.5cqh;
+  box-shadow: 0 1cqh 0 #c9820c;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 0.25s;
+}
+.pt-piece.v { width: 18cqh; height: 6cqh; }
+.pt-piece.h { width: 6cqh; height: 14cqh; }
+.pt-piece.drag { z-index: 8; }
+.pt-piece.gone { visibility: hidden; }
+.pt-piece.shake,
+.pt-slot.shake,
+.pt-card.shake { animation: shk 0.45s; }
+
+/* 고르기: 모음 카드 3장 */
+.pt-card {
+  width: 30cqh;
+  height: 34cqh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff8dc;
+  border: 0.8cqh solid #f2b32f;
+  border-radius: 4cqh;
+  box-shadow: 0 1.2cqh 0 #e39a12;
+}
+.pt-card.right { background: #d9f7c8; border-color: #58b947; box-shadow: 0 1.2cqh 0 #3f9a30; }
+.pt-card.hint { animation: pulse 0.6s ease-in-out infinite; box-shadow: 0 0 0 1cqh #ffd23f; }
+
+/* 다시 듣기 */
+.pt-ear {
+  width: 15cqh;
+  height: 15cqh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff;
+  border: 0.8cqh solid #3b8fd6;
+  border-radius: 50%;
+  box-shadow: 0 1cqh 0 #2a6fae;
+}
+.pt-ear .ico { width: 62%; height: 62%; object-fit: contain; }

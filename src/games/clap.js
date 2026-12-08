@@ -18,9 +18,9 @@ export const clapScreen = defineGame({
 
     const animalBox = el('div', 'cl-animal');
     const syllables = el('div', 'cl-syllables');
-    const koko = h('button', { class: 'cl-koko', 'aria-label': '박수 치기', onpointerdown: clap }, art('character', 'koko-clap'));
+    const elephant = h('button', { class: 'cl-elephant', 'aria-label': '박수 치기', onpointerdown: clap }, art('character', 'elephant-clap'));
     const bubble = h('div', { class: 'cl-bubble', role: 'status' });
-    field.append(animalBox, syllables, bubble, koko);
+    field.append(animalBox, syllables, bubble, elephant);
 
     async function startRound() {
       current = targets[round];
@@ -42,9 +42,9 @@ export const clapScreen = defineGame({
     async function clap() {
       if (busy) return;
       app.sfx.clap();
-      koko.classList.remove('hit');
-      void koko.offsetWidth; // 같은 애니메이션을 다시 처음부터
-      koko.classList.add('hit');
+      elephant.classList.remove('hit');
+      void elephant.offsetWidth; // 같은 애니메이션을 다시 처음부터
+      elephant.classList.add('hit');
       syllables.children[claps]?.classList.add('on');
       claps += 1;
       if (claps < current.syllables.length) return;

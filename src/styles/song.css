@@ -39,8 +39,8 @@
   to { transform: translateY(calc(var(--u) * -1.4)) rotate(8deg); }
 }
 /* 코끼리 */
-.song .koko { position: absolute; left: calc(var(--u) * 6); bottom: calc(var(--u) * 17.6); width: calc(var(--u) * 19); transform-origin: 50% 100%; animation: kb 0.65s ease-in-out infinite alternate; }
-.song .koko.hero { left: calc(var(--u) * 38); bottom: calc(var(--u) * 17.4); width: calc(var(--u) * 31); transition: left 0.5s, width 0.5s; }
+.song .elephant { position: absolute; left: calc(var(--u) * 6); bottom: calc(var(--u) * 17.6); width: calc(var(--u) * 19); transform-origin: 50% 100%; animation: kb 0.65s ease-in-out infinite alternate; }
+.song .elephant.hero { left: calc(var(--u) * 38); bottom: calc(var(--u) * 17.4); width: calc(var(--u) * 31); transition: left 0.5s, width 0.5s; }
 @keyframes kb {
   from { transform: translateY(0) rotate(-3deg); }
   to { transform: translateY(calc(var(--u) * -1.1)) rotate(3deg); }

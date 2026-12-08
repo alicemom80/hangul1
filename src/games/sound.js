@@ -20,10 +20,10 @@ export const soundScreen = defineGame({
     const cards = el('div', 'sd-cards');
     const replay = h(
       'button',
-      { class: 'sd-ear press', 'aria-label': '소리 다시 듣기', onclick: () => { if (answer) ctx.say(S.soundAsk(answer.first)); } },
+      { class: 'sd-ear press', 'aria-label': '소리 다시 듣기', onclick: () => { if (answer) ctx.say(S.soundAsk(S.soundCue(answer))); } },
       art('icon', 'speaker', { class: 'ico' }),
     );
-    field.append(art('character', 'koko-listen', { class: 'sd-koko' }), replay, cards);
+    field.append(art('character', 'elephant-listen', { class: 'sd-elephant' }), replay, cards);
 
     function startRound() {
       answer = targets[round];
@@ -35,7 +35,7 @@ export const soundScreen = defineGame({
           h('button', { class: 'sd-card press', 'data-key': a.key, 'aria-label': a.name, onclick: () => pick(a) }, art('character', a.key, { class: 'pic' }), h('span', { class: 'lbl' }, a.name))),
       );
       busy = false;
-      ctx.say(S.soundAsk(answer.first));
+      ctx.say(S.soundAsk(S.soundCue(answer)));
     }
 
     async function pick(animal) {
@@ -47,7 +47,7 @@ export const soundScreen = defineGame({
         card.classList.add('shake');
         setTimeout(() => card.classList.remove('shake'), 450);
         if (wrong >= HINT_AFTER_WRONG) cards.querySelector(`[data-key="${answer.key}"]`)?.classList.add('hint');
-        ctx.say(S.SOUND_RETRY).then((ok) => ok && ctx.say(S.soundAsk(answer.first)));
+        ctx.say(S.SOUND_RETRY).then((ok) => ok && ctx.say(S.soundAsk(S.soundCue(answer))));
         return;
       }
       busy = true;

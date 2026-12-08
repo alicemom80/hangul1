@@ -3,6 +3,8 @@ import '@fontsource/jua';
 import './styles/base.css';
 import './styles/screens.css';
 import './styles/play.css';
+import './styles/vowel.css';
+import './styles/syllable.css';
 import './styles/song.css';
 import './styles/rewards.css';
 import './styles/lock.css';
@@ -32,12 +34,21 @@ import { matchScreen } from './games/match.js';
 import { tagScreen } from './games/tag.js';
 import { writeScreen } from './games/write.js';
 import { blankScreen } from './games/blank.js';
+import { pathScreen } from './games/path.js';
+import { addScreen } from './games/add.js';
+import { combineScreen } from './games/combine.js';
+import { trainScreen } from './games/train.js';
+import { dialScreen } from './games/dial.js';
+import { listenScreen } from './games/listen.js';
+import { wordScreen } from './games/word.js';
+import { bingoScreen } from './games/bingo.js';
+import { stonesScreen } from './games/stones.js';
+import { tableScreen } from './games/table.js';
 import { rewardScreen } from './screens/reward.js';
 import { bookScreen } from './screens/book.js';
 import { lockScreen } from './screens/lock.js';
 
 setArtLookup(artUrl); // 공통 코드가 이 앱의 그림 목록을 쓰도록 등록한다
-watchTextScale(); // 기기의 글자 크기 설정이 글자만 키워서 칸 밖으로 나가는 것을 되돌린다
 watchTextScale(); // 기기의 글자 크기 설정이 글자만 키워서 칸 밖으로 나가는 것을 되돌린다
 
 const $ = (id) => document.getElementById(id);
@@ -47,11 +58,13 @@ let progress = freezeProgress(store.load(localDay()));
 
 const SCREENS = {
   start: startScreen, menu: menuScreen, song: songScreen, puzzle: puzzleScreen, sound: soundScreen,
-  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen, reward: rewardScreen, book: bookScreen, lock: lockScreen,
+  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen, path: pathScreen, add: addScreen,
+  combine: combineScreen, train: trainScreen, dial: dialScreen, listen: listenScreen, word: wordScreen, bingo: bingoScreen, stones: stonesScreen, table: tableScreen, // 모음편 3권
+  reward: rewardScreen, book: bookScreen, lock: lockScreen,
 };
 const DEFAULT_BACKGROUND = 'savanna-base';
-// 시간이 다 됐을 때 바로 잠그는 화면 (놀이는 끝날 때까지, 보상 화면은 ▶ 뒤에)
-const LOCK_NOW = ['menu', 'book'];
+// 시간이 다 됐을 때 바로 잠그는 화면 (놀이는 끝날 때까지, 보상 화면은 ▶ 뒤에). 끝이 없는 가나다 표도 바로 잠근다
+const LOCK_NOW = ['menu', 'book', 'table'];
 // 시계를 멈추는 화면
 const CLOCK_PAUSED = ['start', 'lock'];
 

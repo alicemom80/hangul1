@@ -80,7 +80,10 @@ export const combineScreen = defineGame({
       selector: '.sy-piece',
       onStart: () => busy,
       onDrop: (piece, x, y) => {
-        if (!busy && elementAt(x, y, '.sy-cell')) drop(piece);
+        // 칸에 끌어다 놓았거나, 끌지 않고 톡 눌렀으면 답을 낸다
+        const r = piece.getBoundingClientRect();
+        const tapped = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+        if (!busy && (tapped || elementAt(x, y, '.sy-cell'))) drop(piece);
       },
     });
 

@@ -33,15 +33,6 @@ export function blankCell(ch) {
     ...(parts.fin ? [el('span', 'bl-fin', parts.fin)] : []));
 }
 
-/** 모음편: 빈칸은 모음 자리, 첫 자음(ㅇ)과 받침은 그대로 보인다 */
-export function blankVowelCell(ch) {
-  const parts = partsOf(ch);
-  return el('span', `bl-cell vb ${kindOf(parts)}`,
-    el('span', 'bl-cons', parts.initial),
-    el('span', 'bl-hole bl-target'),
-    ...(parts.fin ? [el('span', 'bl-fin', parts.fin)] : []));
-}
-
 export const blankScreen = defineGame({
   background: 'sound-bg',
   menuPage: 1,
@@ -65,7 +56,7 @@ export const blankScreen = defineGame({
       app.bar.setDots(round, ROUNDS);
       stage.replaceChildren(
         art('character', answer.key, { class: 'bl-pic' }),
-        el('div', 'bl-word', (VOLUME.kind === 'vowel' ? blankVowelCell : blankCell)(first), ...rest.map((ch) => el('span', 'bl-syl', ch))),
+        el('div', 'bl-word', blankCell(first), ...rest.map((ch) => el('span', 'bl-syl', ch))),
       );
       const others = shuffle(ANIMALS.filter((a) => a.key !== answer.key)).slice(0, CHOICES - 1);
       choices.replaceChildren(

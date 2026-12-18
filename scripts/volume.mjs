@@ -4,7 +4,7 @@
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-export const VOLUME_IDS = ['1', '2', '3', '4', '5', '6']; // 1~3 자음편, 4~6 모음편 1~3권
+export const VOLUME_IDS = ['1', '2', '3']; // 자음편 1~3권 (모음편은 `한글-모음편` 폴더)
 
 export function volumeId(env = process.env) {
   const id = env.VOLUME ?? '1';
@@ -15,15 +15,46 @@ export function volumeId(env = process.env) {
 /** 그 권의 자료 파일 (src/data/zoo<권>.js) */
 export const dataFileUrl = (id) => new URL(`../src/data/zoo${id}.js`, import.meta.url);
 
-/** 다른 권에만 쓰이는 파일(노래·노래 배경·동물 그림)의 dist 안 위치 목록 */
-export function otherVolumeFiles(current, others) {
-  const mine = new Set(current.animals.map((a) => a.key));
-  return others.flatMap((o) => [
-    `audio/${o.volume.songFile}`,
-    `images/backgrounds/${o.volume.songBg}.webp`,
-    ...o.animals.filter((a) => !mine.has(a.key)).map((a) => `images/characters/${a.key}.webp`),
-  ]).filter((f) => f !== `audio/${current.volume.songFile}` && f !== `images/backgrounds/${current.volume.songBg}.webp`);
+/** 묶음 빌드(GROUP=consonant): 한 앱에 들어가는 권 번호. 지도에서 권을 고르는 앱이 이 묶음을 쓴다. */
+export const GROUPS = { consonant: ['1', '2', '3'] };
+export const GROUP_MAPS = { consonant: 'map-consonant' };
+
+/** 환경변수 GROUP (없으면 묶음이 아니라 한 권짜리 앱) */
+export function groupId(env = process.env) {
+  const id = env.GROUP;
+  if (!id) return null;
+  if (!Object.hasOwn(GROUPS, id)) throw new Error(`[volume] GROUP 은 ${Object.keys(GROUPS).join(', ')} 중 하나여야 합니다: ${id}`);
+  return id;
 }
+
+/** 묶음의 권 선택 파일 (src/data/group-<묶음>.js) */
+export const groupDataUrl = (id) => new URL(`../src/data/group-${id}.js`, import.meta.url);
+
+const mapFile = (name) => `images/backgrounds/${name}.webp`;
+
+/**
+ * 지금 만드는 앱에 안 쓰이는 파일(노래·노래 배경·동물 그림·지도)의 dist 안 위치 목록.
+ * mine: 이 앱에 들어가는 권들, others: 안 들어가는 권들, keepMap: 이 앱이 쓰는 지도 그림 이름(없으면 null)
+ */
+export function removableFiles(mine, others, keepMap = null) {
+  const keepKeys = new Set(mine.flatMap((c) => c.animals.map((a) => a.key)));
+  const keep = new Set([
+    ...mine.flatMap((c) => [`audio/${c.volume.songFile}`, `images/backgrounds/${c.volume.songBg}.webp`]),
+    ...(keepMap ? [mapFile(keepMap)] : []),
+  ]);
+  const maps = Object.values(GROUP_MAPS).map(mapFile);
+  return [
+    ...others.flatMap((o) => [
+      `audio/${o.volume.songFile}`,
+      `images/backgrounds/${o.volume.songBg}.webp`,
+      ...o.animals.filter((a) => !keepKeys.has(a.key)).map((a) => `images/characters/${a.key}.webp`),
+    ]),
+    ...maps,
+  ].filter((f) => !keep.has(f));
+}
+
+/** 한 권짜리 앱: 다른 권 전용 파일을 뺀다 (지도 그림은 한 권짜리 앱에 쓰이지 않는다) */
+export const otherVolumeFiles = (current, others) => removableFiles([current], others);
 
 /**
  * 제목·홈 화면 이름을 그 권에 맞게 바꾸고, 다른 권 전용 파일을 빌드 결과에서 뺀다(용량·오프라인 저장 줄이기).

@@ -3,11 +3,10 @@ import '@fontsource/jua';
 import './styles/base.css';
 import './styles/screens.css';
 import './styles/play.css';
-import './styles/vowel.css';
-import './styles/syllable.css';
 import './styles/song.css';
 import './styles/rewards.css';
 import './styles/lock.css';
+import './styles/map.css';
 import { createProgressStore, freezeProgress } from './storage/progress.js';
 import { localDay } from './app/time.js';
 import { createRouter, blockBackButton } from './app/router.js';
@@ -24,7 +23,10 @@ import { createParentMenu } from './widgets/parentMenu.js';
 import { registerOffline } from './app/offline.js';
 import { watchTextScale } from './app/textScale.js';
 import { finishActivity } from './app/rewards.js';
-import { startScreen } from './screens/start.js';
+import { startScreen, enterFullscreen } from './screens/start.js';
+import { mapScreen } from './screens/map.js';
+import { GROUP } from './app/group.js';
+import { takeEnterFlag } from './data/groupChoice.js';
 import { menuScreen } from './screens/menu.js';
 import { songScreen } from './screens/song.js';
 import { puzzleScreen } from './games/puzzle.js';
@@ -34,16 +36,6 @@ import { matchScreen } from './games/match.js';
 import { tagScreen } from './games/tag.js';
 import { writeScreen } from './games/write.js';
 import { blankScreen } from './games/blank.js';
-import { pathScreen } from './games/path.js';
-import { addScreen } from './games/add.js';
-import { combineScreen } from './games/combine.js';
-import { trainScreen } from './games/train.js';
-import { dialScreen } from './games/dial.js';
-import { listenScreen } from './games/listen.js';
-import { wordScreen } from './games/word.js';
-import { bingoScreen } from './games/bingo.js';
-import { stonesScreen } from './games/stones.js';
-import { tableScreen } from './games/table.js';
 import { rewardScreen } from './screens/reward.js';
 import { bookScreen } from './screens/book.js';
 import { lockScreen } from './screens/lock.js';
@@ -58,13 +50,13 @@ let progress = freezeProgress(store.load(localDay()));
 
 const SCREENS = {
   start: startScreen, menu: menuScreen, song: songScreen, puzzle: puzzleScreen, sound: soundScreen,
-  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen, path: pathScreen, add: addScreen,
-  combine: combineScreen, train: trainScreen, dial: dialScreen, listen: listenScreen, word: wordScreen, bingo: bingoScreen, stones: stonesScreen, table: tableScreen, // 모음편 3권
+  clap: clapScreen, match: matchScreen, tag: tagScreen, write: writeScreen, blank: blankScreen,
   reward: rewardScreen, book: bookScreen, lock: lockScreen,
+  ...(GROUP ? { map: mapScreen } : {}), // 묶음 앱만 권 고르기 지도가 있다
 };
 const DEFAULT_BACKGROUND = 'savanna-base';
-// 시간이 다 됐을 때 바로 잠그는 화면 (놀이는 끝날 때까지, 보상 화면은 ▶ 뒤에). 끝이 없는 가나다 표도 바로 잠근다
-const LOCK_NOW = ['menu', 'book', 'table'];
+// 시간이 다 됐을 때 바로 잠그는 화면 (놀이는 끝날 때까지, 보상 화면은 ▶ 뒤에)
+const LOCK_NOW = ['menu', 'book', 'map'];
 // 시계를 멈추는 화면
 const CLOCK_PAUSED = ['start', 'lock'];
 
@@ -161,6 +153,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 blockBackButton();
-router.go('start');
+// 지도에서 다른 권을 눌러 앱을 다시 불러온 직후라면 시작 화면을 건너뛰고 그 권의 놀이 고르기로 (전체 화면은 첫 터치에)
+if (GROUP && takeEnterFlag(GROUP.key)) {
+  document.addEventListener('pointerdown', () => { enterFullscreen(); app.startSound(); }, { once: true });
+  router.go('menu');
+} else {
+  router.go('start');
+}
 clock.start();
 registerOffline({ canReload: () => router.current?.name === 'start' }); // 놀이 중에는 새 버전 적용을 미룬다

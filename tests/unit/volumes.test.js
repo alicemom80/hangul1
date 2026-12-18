@@ -3,15 +3,12 @@ import { describe, test, expect } from 'vitest';
 import * as vol1 from '../../src/data/zoo1.js';
 import * as vol2 from '../../src/data/zoo2.js';
 import * as vol3 from '../../src/data/zoo3.js';
-import * as vol4 from '../../src/data/zoo4.js';
-import * as vol5 from '../../src/data/zoo5.js';
-import * as vol6 from '../../src/data/zoo6.js';
 import { estimateTiming, hasTiming, initialOf } from '../../src/data/zooCommon.js';
 import { splitEven } from '../../src/games/tag.js';
 import { artUrl } from '../../src/art/registry.js';
 import { existsSync } from 'node:fs';
 
-const VOLUMES = [['1권', vol1, 6], ['2권', vol2, 6], ['3권', vol3, 7], ['모음 1권', vol4, 6], ['모음 2권', vol5, 6], ['모음 3권', vol6, 6]];
+const VOLUMES = [['1권', vol1, 6], ['2권', vol2, 6], ['3권', vol3, 7]];
 const CONSONANT = [vol1, vol2, vol3]; // 자음편 1~3권 (모음편은 스티커북·배경이 따로라 서로 겹쳐도 된다)
 
 describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
@@ -42,7 +39,6 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
 
   test('2·3권 가사 초안은 첫 줄을 "자음 이름"으로 시작한다', () => {
     if (vol.VOLUME.id === 1) return; // 1권은 절마다 첫 줄이 조금씩 다르다
-    if (vol.VOLUME.kind === 'syllable') return; // 모음편 3권은 "흐 아 하"처럼 소리 이어 읽기로 시작한다
     vol.VERSES.forEach((v, i) => expect(v.lines[0][0]).toBe(vol.ANIMALS[i].letterName));
   });
 
@@ -57,7 +53,7 @@ describe.each(VOLUMES)('%s 자료', (_name, vol, count) => {
   });
 
   test('이름표: 저장 키와 노래 파일 모양', () => {
-    expect(vol.VOLUME.storageKey).toMatch(/^hangul-(consonant|vowel)-vol\d$/);
+    expect(vol.VOLUME.storageKey).toMatch(/^hangul-consonant-vol\d$/);
     expect(vol.VOLUME.songFile).toMatch(/\.mp3$/);
     expect(vol.VOLUME.songBg).toMatch(/^song-bg/);
   });
@@ -79,8 +75,7 @@ test('자음편 1~3권은 노래 배경도 서로 다르다', () => {
 });
 
 test('모든 권의 동물 key 가 서로 겹치지 않는다 (그림 파일 이름이 겹치지 않게)', () => {
-  // 모음편 3권은 글자 합치기 연습이라 일부러 자음편·스티커 동물 그림(하마, 사자 등)을 다시 쓴다
-  const keys = VOLUMES.filter(([, v]) => v.VOLUME.kind !== 'syllable').flatMap(([, v]) => v.ANIMALS.map((a) => a.key));
+  const keys = VOLUMES.flatMap(([, v]) => v.ANIMALS.map((a) => a.key));
   expect(new Set(keys).size).toBe(keys.length);
 });
 
